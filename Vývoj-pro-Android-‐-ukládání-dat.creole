@@ -1,46 +1,46 @@
-Možnosti a principy ukládání dat pro Android aplikace
+**Možnosti a principy ukládání dat pro Android aplikace**
 
 V Androidu existuje několik možností ukládání dat, které lze využít v závislosti na typu dat a požadavcích aplikace. Zde jsou nejběžnější způsoby ukládání dat:
 
-*SharedPreferences*
+**SharedPreferences**
 # Ukládání jednoduchých klíč-hodnota párů, obvykle pro nastavení aplikace nebo uživatelské preference	
 # Data jsou uložena ve formátu XML a dostupná v rámci celé aplikace. 
 # Hodí se pro malé množství dat, jako jsou nastavení uživatele, stavy přepínačů apod.
 
-*Internal Storage*
+**Internal Storage**
 # uložení soukromých údajů do vnitřní paměti zařízení (včetně uložení do tzv. dočasných cache)
 # používáno spíše na malé a střední objemy dat, pro interní potřeby aplikací, privátní údaje, dočasné údaje apod.
 # vždy dostupné na všech zařízeních - spolehlivější místo pro ukládání dat, na kterých aplikace závisí
 
-*External Storage*
+**External Storage**
 # vyměnitelné úložiště, nejčastěji o paměťovou kartu
 # na velké objemy údajů, které jsou všeobecného charakteru (obrázky, hudba, videa a dokumenty)
 # menší zabezpečení - musí se počítat s tím, že paměťová karta může být přemístěna do jiného zařízení a být uživatelem kdykoliv odebrána
 
-*SQLite*
+**SQLite**
 # uložení údajů do databáze přímo v zařízení s Androidem
 # malá, výkonná relační databáze, která pracuje bez serveru, nemusí se instalovat a nemá žádné konfigurační soubory
 # samotná aplikace zastává funkci klienta i serveru současně
 # souborová databáze
 
-*Room Database*
+**Room Database**
 # abstrakční vrstva nad SQLite, která umožňuje plynulý přístup k databázi a zároveň využívá plný výkon SQLite
 # použití pro ukládání strukturovaných dat a pro jednodušší správu databází v aplikacích
 # lepší podpora práce s objekty a jednodušší správa migrací databáze
 
-*Content Providers*
+**Content Providers**
 # centralizované úložiště pro strukturované údaje, navrženo pro údaje, které mají být sdíleny napříč různými aplikacemi
 # data jsou aplikaci poskytnuta buď jako databázové tabulky,nebo jako přístup do souboru
 # přístup typu klient-server - klient žádá o přístup k údajům, a server (ContentProvider) požadavek splní
 # použití na sdílení údajů mezi aplikacemi, ale i na přístup k údajům z vlastní aplikace (zkrácení kódu oproti klasickému přístupu do databáze)
 
-*DataStore*
+**DataStore**
 # ukládání párů klíč-hodnota nebo typových objektů s protokolovými buffery
 # novější alternativa k SharedPreferences založená na Jetpacku a protokolu Kotlin coroutines
 # ideální pro malé a jednoduché datasets
 # bezpečnější a efektivnější než SharedPreferences, podporuje i složitější datové struktury
 
-*Cloud-based storage*
+**Cloud-based storage**
 # ukládání dat v cloudu (např. Firebase, Google Drive)
 # pro synchronizaci a ukládání dat na vzdálených serverech
 # přístup k datům odkudkoliv, snadná synchronizace mezi zařízeními
