@@ -288,3 +288,261 @@ colors.xml
     <color name="grey">#363636</color>
 </resources>
 ```
+10. Vytvoření Layoutu - vytvoříme **CardView** pro jednotlivé položky v seznamu (`item_book.xml`)
+```
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_marginVertical="8dp"
+    android:padding="16dp"
+    app:cardElevation="4dp"
+    app:cardBackgroundColor="@color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="15dp">
+
+        <TextView
+            android:id="@+id/book_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Název knihy"
+            android:textColor="@color/black"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/book_author"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Autor knihy"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:textColor="@color/black"
+            android:textSize="18sp"
+            android:layout_marginTop="4dp" />
+
+        <TextView
+            android:id="@+id/book_category"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Žánry"
+            android:textColor="@color/black"
+            android:textSize="12sp"
+            android:layout_marginTop="4dp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginLeft="260dp"
+        android:layout_marginTop="30dp"
+        >
+        <!-- Ikonka pro editaci -->
+        <ImageView
+            android:id="@+id/icon_edit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="8dp"
+            android:src="@drawable/baseline_spellcheck_24"
+            android:contentDescription="Upravit poznámku" />
+
+        <!-- Ikonka pro mazání -->
+        <ImageView
+            android:id="@+id/icon_delete"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="8dp"
+            android:src="@drawable/baseline_delete_24"
+            android:contentDescription="Smazat poznámku" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+```
+11. Vytvoření Adapteru pro RecyclerView (`BookAdapter.kt`)
+```
+package com.example.semestralni_projekt
+
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.appcompat.app.AlertDialog
+import androidx.lifecycle.LifecycleCoroutineScope
+import androidx.recyclerview.widget.RecyclerView
+import com.example.semestralni_projekt.databinding.ItemBookBinding
+import kotlinx.coroutines.launch
+
+
+class BookAdapter(
+    private val lifecycleScope: LifecycleCoroutineScope,  // Přidán lifecycleScope
+    private val database: AppDatabase,  // Instance databáze
+    private val books: List<Book>,  // Seznam knih
+    private val onDeleteClick: (Book) -> Unit,  // Funkce pro mazání knihy
+    private val onEditClick: (Book) -> Unit     // Funkce pro editaci knihy
+) : RecyclerView.Adapter<BookAdapter.BookViewHolder>() {
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BookViewHolder {
+        val binding = ItemBookBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return BookViewHolder(binding)
+    }
+
+    override fun getItemCount() = books.size
+
+    override fun onBindViewHolder(holder: BookViewHolder, position: Int) {
+        val book = books[position]
+        holder.bind(book)
+    }
+
+    inner class BookViewHolder(private val binding: ItemBookBinding) : RecyclerView.ViewHolder(binding.root) {
+
+        fun bind(book: Book) {
+            binding.bookTitle.text = book.title
+            binding.bookAuthor.text = book.author
+
+            // Ověření, zda categoryId není null
+            val categoryId = book.categoryId
+            if (categoryId != null) {
+                lifecycleScope.launch {
+                    val category = database.categoryDao().getCategoryById(categoryId)
+                    binding.bookCategory.text = category?.name ?: "Neznámý žánr"
+                }
+            } else {
+                binding.bookCategory.text = "Bez žánru"
+            }
+
+            // Kliknutí na ikonu pro mazání
+            binding.iconDelete.setOnClickListener {
+                AlertDialog.Builder(itemView.context)
+                    .setTitle("Smazat knihu")
+                    .setMessage("Opravdu chcete tuto knihu smazat?")
+                    .setPositiveButton("Ano") { _, _ ->
+                        onDeleteClick(book)  // Vyvolání funkce pro mazání knihy
+                    }
+                    .setNegativeButton("Ne", null)
+                    .show()
+            }
+
+            // Kliknutí na ikonu pro editaci
+            binding.iconEdit.setOnClickListener {
+                onEditClick(book)  // Vyvolání funkce pro editaci knihy
+            }
+        }
+    }
+}
+```
+12. Vytvoření dialog_add_book
+```
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+
+    <!-- EditText pro název knihy -->
+    <EditText
+        android:id="@+id/etTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="6dp"
+        android:hint="Název knihy"
+        android:inputType="text" />
+
+    <!-- EditText pro autora -->
+    <EditText
+        android:id="@+id/etAuthor"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="6dp"
+        android:hint="Autor"
+        android:inputType="text" />
+
+    <!-- CheckBox pro označení zahájení čtení -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_margin="6dp">
+
+        <CheckBox
+            android:id="@+id/cbReading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="6dp"
+            android:text="Zahájeno čtení" />
+
+        <EditText
+            android:id="@+id/etStartDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:hint="Datum začátku čtení"
+            android:textSize="14sp"
+            android:layout_margin="6dp"
+            android:inputType="none"
+            android:focusable="false"
+            android:textAlignment="center"
+            />
+
+
+    </LinearLayout>
+
+    <!-- Label pro kategorii -->
+    <TextView
+        android:id="@+id/labelCategory"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="8dp"
+        android:text="Žánr"
+        android:textSize="16dp"
+        android:textStyle="bold"
+         />
+
+    <!-- Spinner pro výběr jedné kategorie -->
+    <Spinner
+        android:id="@+id/spinnerCategory"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:spinnerMode="dropdown" />
+
+
+    <EditText
+        android:id="@+id/etComment"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="6dp"
+        android:hint="Komentář ke knize"
+        android:inputType="text"
+        android:textSize="14sp"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hodnocení"
+        android:textSize="16sp"
+        android:layout_marginTop="16dp"
+        android:layout_margin="16dp"
+        android:textStyle="bold"
+        />
+
+    <RatingBar
+        android:id="@+id/ratingBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:numStars="5"
+        android:stepSize="1.0"
+        android:rating="0"
+       android:layout_gravity="center"
+        />
+
+</LinearLayout>
+```
+
