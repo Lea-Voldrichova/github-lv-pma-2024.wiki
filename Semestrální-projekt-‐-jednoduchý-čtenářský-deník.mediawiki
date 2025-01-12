@@ -1,4 +1,4 @@
-1. Vytvoření aplikace a příprava pro viewBinding
+1. Vytvoření aplikace a příprava pro viewBinding:
 ```
         buildFeatures {
         viewBinding = true
@@ -10,7 +10,7 @@ private lateinit var binding: ActivityMainBinding
 binding = ActivityMainBinding.inflate(layoutInflater)
 setContentView(binding.root)
 ```
-2. Databázová vrstva aplikace - gradle soubory
+2. Databázová vrstva aplikace - gradle soubory:
 
 top level build.gradle.kts file:
 ```
@@ -41,7 +41,7 @@ dependencies {
 ```
 nutný **gradle sync**
 
-3. Databázová vrstva aplikace - entita/třída Book
+3. Databázová vrstva aplikace - entita/třída Book:
 Nový kotlin soubor Book.kt
 ```
 package com.example.semestralni_projekt
@@ -59,7 +59,7 @@ data class Note(
     val categoryId: Int? = null  // Volitelný odkaz na kategorii
 )
 ```
-4. Databázová vrstva aplikace - entita/třída Category
+4. Databázová vrstva aplikace - entita/třída Category:
 ```
 package com.example.semestralni_projekt
 import androidx.room.Entity
@@ -72,7 +72,7 @@ data class Category(
     val name: String  // Název kategorie
 )
 ```
-5. Databázová vrstva aplikace - Vytvoření DAO rozhraní pro nkížky(`BookDao.kt`) - interface
+5. Databázová vrstva aplikace - Vytvoření DAO rozhraní pro nkížky(`BookDao.kt`) - interface:
 
 ```
 package com.example.semestralni_projekt
@@ -114,7 +114,7 @@ interface BookDao {
 }
 
 ```
-6. Databázová vrstva aplikace - Vytvoření DAO rozhraní pro kategorie (CategoryDao)
+6. Databázová vrstva aplikace - Vytvoření DAO rozhraní pro kategorie (CategoryDao):
 
 ```
 package com.example.semestralni_projekt
@@ -147,7 +147,7 @@ interface CategoryDao {
 }
 
 ```
-7. Databázová vrstva aplikace - Vytvoření třídy databáze 
+7. Databázová vrstva aplikace - Vytvoření třídy databáze:
 ```
 package com.example.semestralni_projekt
 
@@ -174,7 +174,7 @@ abstract class AppDatabase : RoomDatabase() {
 }
 
 ```
-8. Nastavení instance databáze jako Singleton.
+8. Nastavení instance databáze jako Singleton:
 
 ```
 package com.example.semestralni_projekt
@@ -203,7 +203,7 @@ object AppDatabaseInstance {
 }
 
 ```
-9. Layout pro activity.main.xml
+9. Layout pro activity.main.xml:
 ```
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -291,7 +291,7 @@ colors.xml
     <color name="grey">#363636</color>
 </resources>
 ```
-10. Vytvoření Layoutu - vytvoříme **CardView** pro jednotlivé položky v seznamu (`item_book.xml`)
+10. Vytvoření Layoutu - vytvoříme **CardView** pro jednotlivé položky v seznamu (`item_book.xml`):
 ```
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
@@ -367,7 +367,7 @@ colors.xml
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
 ```
-11. Vytvoření Adapteru pro RecyclerView (`BookAdapter.kt`)
+11. Vytvoření Adapteru pro RecyclerView (`BookAdapter.kt`):
 ```
 package com.example.semestralni_projekt
 
@@ -437,7 +437,7 @@ class BookAdapter(
     }
 }
 ```
-12. Vytvoření dialog_add_book
+12. Vytvoření dialog_add_book.xml:
 ```
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
@@ -549,7 +549,7 @@ class BookAdapter(
 </LinearLayout>
 ```
 
-13. Změny v MainActivity, přidání nových funkcí.
+13. Změny v MainActivity, přidání nových funkcí:
 
 ```
 class MainActivity : AppCompatActivity() {
@@ -591,7 +591,7 @@ class MainActivity : AppCompatActivity() {
 
     }
 ```
-14. Funkce showAddBookDialog pro dialogové okno.
+14. Funkce showAddBookDialog pro dialogové okno:
 ```
     private fun showAddBookDialog() {
 
@@ -632,7 +632,7 @@ class MainActivity : AppCompatActivity() {
         dialog.show()
     }
 ```
-15. Funkce addBookToDatabase pro přidání knihy do databáze.
+15. Funkce addBookToDatabase pro přidání knihy do databáze:
 ```
     private fun addBookToDatabase(title: String, author: String, categoryId: Int) {
         lifecycleScope.launch {
@@ -642,7 +642,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 ```
-16. Načtení knih - loadBooks 
+16. Načtení knih - loadBooks:
 ```
     private fun loadBooks() {
         lifecycleScope.launch {
@@ -664,7 +664,7 @@ class MainActivity : AppCompatActivity() {
             }
 ```
 
-17. Aktualizace RecyclerView
+17. Aktualizace RecyclerView:
 ```
             bookAdapter = BookAdapter(
                 books = books,
@@ -677,7 +677,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 ```
-18. Funkce insertSampleBooks
+18. Funkce insertSampleBooks:
 ```
     private fun insertSampleBooks() {
         lifecycleScope.launch {
@@ -690,7 +690,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 ```
-19. Funkce insertDefaultCategories
+19. Funkce insertDefaultCategories:
 ```
     private fun insertDefaultCategories() {
         lifecycleScope.launch {
@@ -728,7 +728,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 ```
-21. Funkce pro úpravu knížky: editBook
+21. Funkce pro úpravu knížky: editBook:
 ```
     private fun editBook(book: Book) {
         val dialogView = layoutInflater.inflate(R.layout.dialog_add_book, null)
@@ -754,7 +754,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
 ```
-22. Předvyplnění stávajících dat knížky
+22. Předvyplnění stávajících dat knížky:
 ```
         titleEditText.setText(book.title)
         contentEditText.setText(book.author)
@@ -768,7 +768,7 @@ class MainActivity : AppCompatActivity() {
                 val selectedCategory = spinnerCategory.selectedItem.toString()  // Získáme vybranou kategorii
 ```
                 
-23. Aktualizace knížky v databázi
+23. Aktualizace knížky v databázi:
 ```
                 lifecycleScope.launch {
                     val category = database.categoryDao().getCategoryByName(selectedCategory)
@@ -790,7 +790,7 @@ class MainActivity : AppCompatActivity() {
         dialog.show()
     }
 ```
-24. Funkce clearDatabase
+24. Funkce clearDatabase:
 ```
     private fun clearDatabase() {
         lifecycleScope.launch {
@@ -806,7 +806,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 ```
-25. resetAutoIncrement, setupUI a setupFilterSpinner
+25. Metody resetAutoIncrement, setupUI a setupFilterSpinner:
 ```
     private fun resetAutoIncrement(tableName: String) {
         lifecycleScope.launch {
@@ -841,7 +841,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 ```
-26. Funkce setupSortButtons
+26. Funkce setupSortButtons:
 ```
     private fun setupSortButtons() {
         binding.btnSortByName.setOnClickListener {
@@ -967,7 +967,7 @@ abstract class AppDatabase : RoomDatabase() {
 }
 ```
 
-Finální verze MainActivity: přidána obsluha pro komentář, checkbox, hodnocení a výběr času.
+Finální verze MainActivity: přidána obsluha pro komentář, checkbox, hodnocení a výběr času:
 
 ```
 class MainActivity : AppCompatActivity() {
@@ -1311,7 +1311,3 @@ class MainActivity : AppCompatActivity() {
 
 ```
 28. Tímto způsobem byl vytvořen jednoduchý čtenářský deník, v němž lze uložit jméno autora, název knížky, odškrtnout checkbox, zda jste začali číst, datum od kdy čtete, žánr vaší knihy, vlastní poznámky a hodnocení.
-
-
-
-29. Oslavujte. Je to za vámi.
