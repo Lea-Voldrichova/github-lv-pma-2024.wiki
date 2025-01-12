@@ -2,6 +2,6 @@
 > `buildFeatures
         viewBinding = true
     }
-> `private lateinit var binding: ActivityMainBinding
+`private lateinit var binding: ActivityMainBinding
 binding = ActivityMainBinding.inflate(layoutInflater)
 setContentView(binding.root)`
