@@ -546,7 +546,7 @@ class BookAdapter(
 </LinearLayout>
 ```
 
-13. Změny v MainActivity
+13. Změny v MainActivity, přidání nových funkcí.
 
 ```
 class MainActivity : AppCompatActivity() {
@@ -588,7 +588,7 @@ class MainActivity : AppCompatActivity() {
 
     }
 ```
-14. showAddBookDialog
+14. Funkce showAddBookDialog pro dialogové okno.
 ```
     private fun showAddBookDialog() {
 
@@ -629,7 +629,7 @@ class MainActivity : AppCompatActivity() {
         dialog.show()
     }
 ```
-15. addBookToDatabase
+15. Funkce addBookToDatabase pro přidání knihy do databáze.
 ```
     private fun addBookToDatabase(title: String, author: String, categoryId: Int) {
         lifecycleScope.launch {
@@ -639,7 +639,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 ```
-16. loadBooks 
+16. Načtení knih - loadBooks 
 ```
     private fun loadBooks() {
         lifecycleScope.launch {
@@ -674,7 +674,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 ```
-18. insertSampleBooks
+18. Funkce insertSampleBooks
 ```
     private fun insertSampleBooks() {
         lifecycleScope.launch {
@@ -687,7 +687,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 ```
-19. insertDefaultCategories
+19. Funkce insertDefaultCategories
 ```
     private fun insertDefaultCategories() {
         lifecycleScope.launch {
@@ -716,7 +716,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 ```
-20. deleteBook
+20. Funkce deleteBook
 ```
     private fun deleteBook(book: Book) {
         lifecycleScope.launch {
@@ -725,7 +725,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 ```
-21. editBook
+21. Funkce pro úpravu knížky: editBook
 ```
     private fun editBook(book: Book) {
         val dialogView = layoutInflater.inflate(R.layout.dialog_add_book, null)
@@ -751,7 +751,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
 ```
-22. Předvyplnění stávajících dat poznámky
+22. Předvyplnění stávajících dat knížky
 ```
         titleEditText.setText(book.title)
         contentEditText.setText(book.author)
@@ -765,7 +765,7 @@ class MainActivity : AppCompatActivity() {
                 val selectedCategory = spinnerCategory.selectedItem.toString()  // Získáme vybranou kategorii
 ```
                 
-23. Aktualizace poznámky v databázi
+23. Aktualizace knížky v databázi
 ```
                 lifecycleScope.launch {
                     val category = database.categoryDao().getCategoryByName(selectedCategory)
@@ -787,7 +787,7 @@ class MainActivity : AppCompatActivity() {
         dialog.show()
     }
 ```
-24. clearDatabase
+24. Funkce clearDatabase
 ```
     private fun clearDatabase() {
         lifecycleScope.launch {
@@ -838,7 +838,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 ```
-26. setupSortButtons
+26. Funkce setupSortButtons
 ```
     private fun setupSortButtons() {
         binding.btnSortByName.setOnClickListener {
