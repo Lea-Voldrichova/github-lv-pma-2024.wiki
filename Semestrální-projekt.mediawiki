@@ -546,11 +546,8 @@ class BookAdapter(
 </LinearLayout>
 ```
 
-13. Změny v MainActivity - přidání RecyclerView,  vytvoření instance databáze, nastavení onClick Listeneru na FAB, přidání metody `showAddBookDialog` a vytvoření funkce `addBookToDatabase` 
+13. Změny v MainActivity
 
-package com.example.semestralni_projekt
-
-20. Změny v main Activity
 ```
 class MainActivity : AppCompatActivity() {
 
@@ -641,6 +638,7 @@ class MainActivity : AppCompatActivity() {
             loadBooks()  // Aktualizuje seznam poznámek
         }
     }
+```
 16. loadBooks 
 ```
     private fun loadBooks() {
@@ -663,7 +661,7 @@ class MainActivity : AppCompatActivity() {
             }
 ```
 
-16. Aktualizace RecyclerView
+17. Aktualizace RecyclerView
 ```
             bookAdapter = BookAdapter(
                 books = books,
@@ -676,7 +674,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 ```
-17. insertSampleBooks
+18. insertSampleBooks
 ```
     private fun insertSampleBooks() {
         lifecycleScope.launch {
@@ -689,7 +687,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 ```
-18. insertDefaultCategories
+19. insertDefaultCategories
 ```
     private fun insertDefaultCategories() {
         lifecycleScope.launch {
@@ -718,7 +716,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 ```
-19. deleteBook
+20. deleteBook
 ```
     private fun deleteBook(book: Book) {
         lifecycleScope.launch {
@@ -727,7 +725,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 ```
-20. editBook
+21. editBook
 ```
     private fun editBook(book: Book) {
         val dialogView = layoutInflater.inflate(R.layout.dialog_add_book, null)
@@ -753,7 +751,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
 ```
-21. Předvyplnění stávajících dat poznámky
+22. Předvyplnění stávajících dat poznámky
 ```
         titleEditText.setText(book.title)
         contentEditText.setText(book.author)
@@ -766,7 +764,7 @@ class MainActivity : AppCompatActivity() {
                 val updatedAuthor = contentEditText.text.toString()
                 val selectedCategory = spinnerCategory.selectedItem.toString()  // Získáme vybranou kategorii
                 
-22. Aktualizace poznámky v databázi
+23. Aktualizace poznámky v databázi
 ```
                 lifecycleScope.launch {
                     val category = database.categoryDao().getCategoryByName(selectedCategory)
@@ -788,7 +786,7 @@ class MainActivity : AppCompatActivity() {
         dialog.show()
     }
 ```
-23. clearDatabase
+24. clearDatabase
 ```
     private fun clearDatabase() {
         lifecycleScope.launch {
@@ -804,7 +802,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 ```
-24. resetAutoIncrement, setupUI a setupFilterSpinner
+25. resetAutoIncrement, setupUI a setupFilterSpinner
 ```
     private fun resetAutoIncrement(tableName: String) {
         lifecycleScope.launch {
@@ -839,7 +837,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 ```
-25. setupSortButtons
+26. setupSortButtons
 ```
     private fun setupSortButtons() {
         binding.btnSortByName.setOnClickListener {
@@ -851,7 +849,7 @@ class MainActivity : AppCompatActivity() {
 
 ```
 
-26. Přidání obsluhy pro komentář, checkbox, hodnocení a výběr času:
+27. Přidání obsluhy pro komentář, checkbox, hodnocení a výběr času:
 Mění se Book, AppDatabaseInstance, AppDatabase a MainActivity:
 
 Book
@@ -876,6 +874,7 @@ data class Book (
 ```
 
 AppDatabaseInstance - s každým dalším přidám funkce je nutné provést migraci. V tomto případě byly provedeny migrace 4.
+
 ```
 package com.example.semestralni_projekt
 
@@ -937,6 +936,7 @@ object AppDatabaseInstance {
 ```
 
 AppDatabase - s každou migrací bylo nutné zvýšit verzi databáze. 1->2, 2->3, 3->4, 4->5
+
 ```
 package com.example.semestralni_projekt
 
@@ -964,6 +964,7 @@ abstract class AppDatabase : RoomDatabase() {
 ```
 
 Finální verze MainActivity: přidána obsluha pro komentář, checkbox, hodnocení a výběr času.
+
 ```
 class MainActivity : AppCompatActivity() {
 
