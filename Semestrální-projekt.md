@@ -1,5 +1,5 @@
 A. Vytvoření aplikace a příprava pro viewBinding
 
-`buildFeatures {`
-`viewBinding = true`
-`}`
+1. `buildFeatures {`
+1. `viewBinding = true`
+1. `}`
