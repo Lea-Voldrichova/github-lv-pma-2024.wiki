@@ -2,4 +2,4 @@
 
 1. buildFeatures {
  viewBinding = true
-  }
+  } 1.
