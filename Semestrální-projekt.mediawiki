@@ -1,12 +1,73 @@
 1. Vytvoření aplikace a příprava pro viewBinding
-
+```
         buildFeatures {
         viewBinding = true
     }
+```
 
-
-<nowiki>
+```
 private lateinit var binding: ActivityMainBinding
 binding = ActivityMainBinding.inflate(layoutInflater)
 setContentView(binding.root)
-<nowiki>
+```
+2. Databázová vrstva aplikace - gradle soubory
+
+top level build.gradle.kts file:
+```
+plugins {
+    id("com.google.devtools.ksp") version "2.0.21-1.0.27" apply false
+}
+```
+module-level build.gradle.kts file: 
+```
+plugins {
+    id("com.google.devtools.ksp")
+}
+```
+
+```
+dependencies {
+    val room_version = "2.6.1"
+
+    implementation("androidx.room:room-runtime:$room_version")
+
+    // If this project uses any Kotlin source, use Kotlin Symbol Processing (KSP)
+    // See [Add the KSP plugin to your project](https://developer.android.com/build/migrate-to-ksp#add-ksp)
+    ksp("androidx.room:room-compiler:$room_version")
+}
+```
+nutný **gradle sync**
+
+3. Databázová vrstva aplikace - entita/třída Book
+Nový kotlin soubor Book.kt
+```
+package com.example.semestralni_projekt
+
+import android.icu.text.CaseMap.Title
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "book_table")
+
+data class Note(
+    @PrimaryKey(autoGenerate = true) val id: Int = 0,  // ID poznámky, automaticky generované
+    val title: String,  // Název poznámky
+    val author: String,  // Obsah poznámky
+    val categoryId: Int? = null  // Volitelný odkaz na kategorii
+)
+```
+4. Databázová vrstva aplikace - entita/třída Category
+```
+package com.example.semestralni_projekt
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "category_table")
+
+data class Category(
+    @PrimaryKey(autoGenerate = true) val id: Int = 0,  // Automaticky generované ID kategorie
+    val name: String  // Název kategorie
+)
+```
+
+
