@@ -1,1 +1,3 @@
-aaa
+buildFeatures {
+        viewBinding = true
+    }
