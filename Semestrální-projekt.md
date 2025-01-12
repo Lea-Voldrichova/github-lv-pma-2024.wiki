@@ -1,5 +1,10 @@
 A. Vytvoření aplikace a příprava pro viewBinding
 
-1. 1. 1. > 1. `buildFeatures {`
-1. 1. 1. > 1. `viewBinding = true`
-1. 1. 1. > 1. `}`
+buildFeatures {
+        viewBinding = true
+    }
+
+private lateinit var binding: ActivityMainBinding
+
+binding = ActivityMainBinding.inflate(layoutInflater)
+setContentView(binding.root)
