@@ -859,7 +859,7 @@ class MainActivity : AppCompatActivity() {
 27. Přidání obsluhy pro komentář, checkbox, hodnocení a výběr času:
 Mění se Book, AppDatabaseInstance, AppDatabase a MainActivity:
 
-Book
+**Book.kt**
 ```
 package com.example.semestralni_projekt
 
@@ -880,7 +880,7 @@ data class Book (
 )
 ```
 
-AppDatabaseInstance - s každým dalším přidám funkce je nutné provést migraci. V tomto případě byly provedeny migrace 4.
+**AppDatabaseInstance** - s každým dalším přidám funkce je nutné provést migraci. V tomto případě byly provedeny migrace 4.
 
 ```
 package com.example.semestralni_projekt
@@ -942,7 +942,7 @@ object AppDatabaseInstance {
 
 ```
 
-AppDatabase - s každou migrací bylo nutné zvýšit verzi databáze. 1->2, 2->3, 3->4, 4->5
+**AppDatabase** - s každou migrací bylo nutné zvýšit verzi databáze. 1->2, 2->3, 3->4, 4->5
 
 ```
 package com.example.semestralni_projekt
@@ -970,7 +970,7 @@ abstract class AppDatabase : RoomDatabase() {
 }
 ```
 
-Finální verze MainActivity: přidána obsluha pro komentář, checkbox, hodnocení a výběr času:
+Finální verze **MainActivity**: přidána obsluha pro komentář, checkbox, hodnocení a výběr času:
 
 ```
 class MainActivity : AppCompatActivity() {
