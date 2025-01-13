@@ -15,7 +15,7 @@ setContentView(binding.root)
 ```
 
 
-2. Implementování vánoční barev:
+2. '''Implementování vánoční barev:'''
 ```
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
@@ -30,7 +30,7 @@ setContentView(binding.root)
 </resources>
 ```
 
-3. Vytvoření layoutu v activity_main:
+3. '''Vytvoření layoutu v activity_main:'''
 
 ```
 <?xml version="1.0" encoding="utf-8"?>
@@ -101,7 +101,7 @@ setContentView(binding.root)
 
 </LinearLayout>
 ```
-3. Vytvoření obsluhy k tlačítku, zakomponování Intentu, který spustí SecondActivity a Toastu v MainActivity:
+3. '''Vytvoření obsluhy k tlačítku, zakomponování Intentu, který spustí SecondActivity a Toastu v MainActivity:'''
 ```
 package com.example.myapp016avanocniappka
 
@@ -130,7 +130,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 ```
 
-4. Obsluha pro tlačítko btnCreate a intent:
+4. '''Obsluha pro tlačítko btnCreate a intent:'''
 ```
         binding.btnCreate.setOnClickListener {
             val wish = binding.etWish.text.toString() //Získáme text z edit text pole
@@ -144,7 +144,7 @@ class MainActivity : AppCompatActivity() {
 
         }
 ```
-5. Po marné bitvě s topbarem je toto má alternativa:
+5. '''Pro topbar využijte tuto alternativu:'''
 ```
         setSupportActionBar(binding.topbar)
         supportActionBar?.title = "Vánoční přání"
@@ -155,7 +155,7 @@ class MainActivity : AppCompatActivity() {
     }
 }
 ```
-6. Vytvoření layoutu pro activity_second:
+6. '''Vytvoření layoutu pro activity_second:'''
 ```
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -231,7 +231,7 @@ class MainActivity : AppCompatActivity() {
 </LinearLayout>
 ```
 
-7. Obsluha k SecondActivity - předání dat z první aktivity skrz intent, aplikování funkce pro aktivaci vybrání obrázku, tlačítko pro pořízení fotky, tlačítko pro návrat do minulé aktivity a tlačítko pro vytvoření přání.
+7. '''Obsluha k SecondActivity - předání dat z první aktivity skrz intent, aplikování funkce pro aktivaci vybrání obrázku, tlačítko pro pořízení fotky, tlačítko pro návrat do minulé aktivity a tlačítko pro vytvoření přání.'''
 ```
 package com.example.myapp016avanocniappka
 
@@ -263,18 +263,18 @@ class SecondActivity : AppCompatActivity() {
         setContentView(binding.root)
 ```
 
-8. Získání přání skrz intent:
+8. '''Získání přání skrz intent:'''
 ```
         val wish = intent.getStringExtra("WISH")
         binding.twInfo.text = "Vaše přání: $wish"
 ```
-9. Nastavení toolbaru:
+9. '''Nastavení toolbaru:'''
 ```
         setSupportActionBar(binding.topbar)
         supportActionBar?.title = "Vánoční přání"
         binding.topbar.setTitleTextColor(ContextCompat.getColor(this, R.color.white))
 ```
-10. Aktivace vybrání obrázku:
+10. '''Aktivace vybrání obrázku:'''
 ```
         val getContent = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
             // Nastavení obrázku do ImageView a uložením URI do tagu
@@ -284,20 +284,20 @@ class SecondActivity : AppCompatActivity() {
             }
         }
 ```
-11. Tlačítko btnTakeImage:
+11. '''Tlačítko btnTakeImage:'''
 ```
         binding.btnTakeImage.setOnClickListener {
             getContent.launch("image/*") // Spustí volbu obrázku
         }
 ```
 
-12. Tlačítko pro návrat zpět:
+12. '''Tlačítko pro návrat zpět:'''
 ```
         binding.btnBack.setOnClickListener {
             finish() // Ukončí aktivitu
         }
 ```
-13. Akce pro vytvoření přání:
+13. '''Akce pro vytvoření přání:'''
 ```
         binding.btnCreateCard.setOnClickListener {
             val imageUri = binding.ivImage.tag as? Uri // Získání URI z tagu ImageView
@@ -320,7 +320,7 @@ class SecondActivity : AppCompatActivity() {
     }
 
 ```
-14. Vytvoření layoutu pro activity_card, která by měla vaše přání přenést do hezkého prostředí:
+14. '''Vytvoření layoutu pro activity_card, která by měla vaše přání přenést do hezkého prostředí:'''
 ```
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -368,7 +368,7 @@ class SecondActivity : AppCompatActivity() {
 
 </LinearLayout>
 ```
-15. Obsluha ke CardActivity:
+15. '''Obsluha ke CardActivity:'''
 
 ```
 package com.example.myapp016avanocniappka
@@ -388,7 +388,7 @@ class CardActivity : AppCompatActivity() {
         binding = ActivityCardBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-  16. Získání dat z intentu
+16. '''Získání dat z intentu'''
         val wish = intent.getStringExtra("WISH")
         binding.twWish.text = "$wish"
         val imageUri = intent.getStringExtra("IMAGE_URI")
@@ -404,14 +404,14 @@ class CardActivity : AppCompatActivity() {
 }
 ```
 
-17. Nutné v AndroidManifestu přidat aktivity:
+17. '''Nutné v AndroidManifestu přidat aktivity:'''
 ```
  <activity android:name=".SecondActivity" />
  <activity android:name=".CardActivity" />
 ```
-18. Nutné nahrání obrázků do drawable, které poslouží jako background pro přání, případně pro dokreslení atmosféry.
+18. '''Nutné nahrání obrázků do drawable, které poslouží jako background pro přání, případně pro dokreslení atmosféry.'''
 
-19. Tvorba custom image_border ve drawable.
+19. '''Tvorba custom image_border ve drawable.'''
 ```
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
@@ -427,6 +427,6 @@ class CardActivity : AppCompatActivity() {
     <corners android:radius="6dp" />
 </shape>
 ```
-20. Výsledkem je vánoční přání, která poskytuje jednoduchou funkci napsat přání, přidat k němu obrázek daného přání a zabalit je do vánočního kabátku, jednoduše a prostě. Člověk (už aplikace neposkytuje) může přání screenshotnout a poslat např. rodině.
+20. Výsledkem je aplikace '''vánoční přání''', která poskytuje jednoduchou funkci napsat přání, přidat k němu obrázek daného přání a zabalit je do vánočního kabátku, jednoduše a prostě. Člověk (už aplikace neposkytuje) může přání screenshotnout a poslat např. rodině.
 
 21. Nejspíš to nevypadá jako příliš, ale popravdě jsem u toho strávila více než 4 hodiny, protože se pořád něco rozbíjelo.
