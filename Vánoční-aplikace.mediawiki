@@ -1,7 +1,7 @@
 == Vytvoření vánoční aplikace s tematikou tvorby vánočního přání== 
 Aplikace Vánoční přání poskytuje jednoduchou funkci napsat přání, přidat k němu obrázek daného přání a zabalit je do vánočního kabátku, jednoduše a prostě. Člověk (už aplikace neposkytuje) může přání screenshotnout a poslat např. rodině.
 
-1. Vytvoření aplikace a příprava pro viewBinding:
+1. '''Vytvoření aplikace a příprava pro viewBinding:'''
 ```
         buildFeatures {
         viewBinding = true
