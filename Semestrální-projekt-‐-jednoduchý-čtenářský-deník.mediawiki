@@ -1,3 +1,4 @@
+==Postup pro tvorbu aplikace čtenářský deník==
 1. Vytvoření aplikace a příprava pro viewBinding:
 ```
         buildFeatures {
@@ -1312,4 +1313,6 @@ class MainActivity : AppCompatActivity() {
 }
 
 ```
+28. Úprava ikony v AndroidManifest - vložení vlastního Image Assetu a přenastavení ikony.
+----
 28. Tímto způsobem byl vytvořen jednoduchý čtenářský deník, v němž lze uložit jméno autora, název knížky, odškrtnout checkbox, zda jste začali číst, datum od kdy čtete, žánr vaší knihy, vlastní poznámky a hodnocení.
