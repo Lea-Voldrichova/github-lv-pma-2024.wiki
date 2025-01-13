@@ -684,9 +684,9 @@ class MainActivity : AppCompatActivity() {
     private fun insertSampleBooks() {
         lifecycleScope.launch {
             val sampleBooks = listOf(
-                Book(title = "Kniha 1", author = "Obsah první testovací poznámky", comment = "Komentář jedna", startDate = "/DD/MM/YYYY"),
-                Book(title = "Kniha 2", author = "Obsah druhé testovací poznámky", comment = "Komentář dva", startDate = "/DD/MM/YYYY" ),
-                Book(title = "Kniha 3", author = "Obsah třetí testovací poznámky", comment = "Komentář tři", startDate = "/DD/MM/YYYY")
+                Book(title = "Kniha 1", author = "Obsah první testovací poznámky"),
+                Book(title = "Kniha 2", author = "Obsah druhé testovací poznámky"),
+                Book(title = "Kniha 3", author = "Obsah třetí testovací poznámky")
             )
             sampleBooks.forEach { database.bookDao().insert(it) }
         }
